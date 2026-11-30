@@ -650,7 +650,7 @@ function selectedEvidence(requirement: PaymentRequirements): SelectedPaymentEvid
   };
 }
 
-function validateChallenge(
+export function validateChallenge(
   paymentRequired: PaymentRequired,
   target: BuiltTarget,
   maxAmount: bigint,
