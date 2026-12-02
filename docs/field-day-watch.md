@@ -1,6 +1,6 @@
 # Field-day Watch in Hermes
 
-Field-day Watch helps a grower screen an upcoming frost-sensitive job. A Hermes scheduled task buys an exact-date forecast from OathCast miner 64174 through Telegraph's Solana devnet x402 flow. If the verified daily low meets or falls below the grower's limit, the task writes a local rescheduling alert with the Telegraph signal and Solana transaction.
+Field-day Watch helps a grower screen an upcoming frost-sensitive job. A Hermes scheduled task buys an exact-date forecast from OathCast miner 5130 (registration ID; it was 64174 before the node retired YAML IDs on 2 Dec 2026) through Telegraph's Solana devnet x402 flow. If the verified daily low meets or falls below the grower's limit, the task writes a local rescheduling alert with the Telegraph signal and Solana transaction.
 
 The reading is a forecast for the whole local calendar day. It can fall outside the work hours. The watch gives planning advice and leaves the grower in charge of the schedule. Field-day Settle separately handles recorded-weather settlement after a job.
 
@@ -50,7 +50,7 @@ For a short replay of the scheduler path, use `every 1m` and call `hermes cron t
 ## Evidence and failure behavior
 
 - Forecasts cost 0.01 test USDC each. A private append-only journal reserves each attempt before sending the payment. The pilot stops at six total attempts (0.06 test USDC maximum). Use the same state directory across jobs and ticks.
-- The watch checks the pinned payment offer, verifies the Solana transaction and token movement, and reads the public Telegraph signal. The signal must bind 64174, the expected place and date, the forecast verdict and the daily low.
+- The watch checks the pinned payment offer, verifies the Solana transaction and token movement, and reads the public Telegraph signal. The signal must bind 5130, the expected place and date, the forecast verdict and the daily low.
 - A verified low above the threshold records `proceed`. A low at or below the threshold emits a local rescheduling recommendation. An unavailable or unverified answer emits `review`. A repeated decision is quiet.
 - A recorded payment response may be checked again without paying, for example while waiting for chain confirmation. An ambiguous paid attempt blocks repayment for that place and date. Preserve the journal during reconciliation.
 - The pilot spends testnet funds from the configured operator wallet and relies on OathCast's v21 daily forecast. Maintainer and funding are related to the Miner. Local alerts provide evidence of a scheduled risk decision.

@@ -8,9 +8,9 @@ const now = Date.parse("2026-11-30T17:00:00Z");
 const job = { id: "calgary", location: "Calgary, Canada", forecastPlace: "Calgary, Canada", timezone: "America/Edmonton",
   start: "2026-12-01T17:00:00Z", end: "2026-12-01T19:00:00Z", thresholdC: 0 };
 const signal_hash = `0x${"1".repeat(64)}`;
-const answer = { miner_id: "64174", signal_hash, payment_tx: "test-signature", result: { date: "2026-12-01", temp_min_c: -4.2 } };
+const answer = { miner_id: "5130", signal_hash, payment_tx: "test-signature", result: { date: "2026-12-01", temp_min_c: -4.2 } };
 const raw = { verdict: "forecast_not_yet_recorded", location: "Calgary, Canada", date: "2026-12-01", temp_min_c: -4.2 };
-const signal = { signal_hash, verification: { verified: true }, payload: { subnet_id: 64174,
+const signal = { signal_hash, verification: { verified: true }, payload: { subnet_id: 5130,
   intent_id: "WEATHER_FORECAST_VERIFY_GENERAL", response: raw } };
 const state = () => mkdtempSync(join(tmpdir(), "field-day-watch-test-"));
 function client() {

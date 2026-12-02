@@ -6,7 +6,7 @@ import { createDevnetRpc, DEFAULT_RPC_URL, loadSignerFromEnvironment, validateCh
 import { INTENT, NODE } from "./field-day.js";
 import { MAX_ASK_UNITS, signalResult, solanaTelegraph, type Telegraph } from "./field-day-solana.js";
 
-const MINER = "64174";
+const MINER = "5130"; // registration ID; the node retired YAML ID 64174 on 2 Dec 2026
 const MAX_ATTEMPTS = 6;
 const DAY_MS = 86_400_000;
 const FORECAST = "forecast_not_yet_recorded";
