@@ -1,0 +1,43 @@
+name: OathCast public canary
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oathcast-public-canary
+  cancel-in-progress: true
+
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check canary secret
+        env:
+          OATHCAST_MINER_API_KEY: ${{ secrets.OATHCAST_MINER_API_KEY }}
+        run: |
+          if [ -z "$OATHCAST_MINER_API_KEY" ]; then
+            echo "::error::OATHCAST_MINER_API_KEY is not configured; the public Miner cannot be verified."
+            exit 1
+          fi
+      - name: Verify public Miner
+        env:
+          OATHCAST_PUBLIC_URL: https://oathcastcourt.duckdns.org
+          OATHCAST_MINER_API_KEY: ${{ secrets.OATHCAST_MINER_API_KEY }}
+        run: |
+          PYTHONPATH=src python3 scripts/public_canary.py \
+            --release-evidence artifacts/release-evidence/2026-11-28-verify-v21-runtime-evidence.json \
+            --require-receipt-capacity \
+            --require-receipt-write-probe \
+            --require-temperature-window
